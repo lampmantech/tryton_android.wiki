@@ -1,1 +1,20 @@
-Welcome to the tryton_android wiki!
+Welcome to the tryton_android wiki.
+
+Tryton Android is an Android client for the Tryton ERP system. It lets you
+access and edit your enterprise information (accounting, invoice,
+production, stocks, and more) from your Android terminal. It is a generic
+client like the gtk client, and should be compatible with all Tryton modules.
+It uses an SVG parser for Android.
+
+For the original wiki pages, see:
+https://projects.bioecoforests.com/projects/tryton-android/wiki
+https://projects.bioecoforests.com/projects/tryton-android/wiki/Supported_features
+https://projects.bioecoforests.com/projects/tryton-android/wiki/Translations
+https://projects.bioecoforests.com/projects/tryton-android/wiki/Main_structure
+https://projects.bioecoforests.com/projects/tryton-android/wiki/Remote_calls
+https://projects.bioecoforests.com/projects/tryton-android/wiki/View_factories
+https://projects.bioecoforests.com/projects/tryton-android/wiki/Caching
+https://projects.bioecoforests.com/projects/tryton-android/wiki/index
+
+* [[JavaLibraries]]
+

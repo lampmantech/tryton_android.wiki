@@ -1,0 +1,55 @@
+## -*-mode: text; fill-column: 75; tab-width: 8; coding: utf-8-unix -*-
+
+
+=== Tryton Android ===
+
+Tryton Android is an Android client for the Tryton ERP system. It lets you
+access and edit your enterprise information (accounting, invoice,
+production, stocks, and more) from your Android terminal. It is a generic
+client like the gtk client, and should be compatible with all Tryton modules.
+It also contains an SVG parser for Android.
+
+
+The code depends on three Java libraries:
+* android-json-rpc
+* svg-android
+* achartengine
+
+===  android-json-rpc ===
+
+Originally:
+https://android-json-rpc.googlecode.com/
+https://android-json-rpc.googlecode.com/svn/trunk/android-json-rpc/
+
+Exported to github at revision 65:
+https://github.com/kazemnejad/android-json-rpc
+
+Cloned to:
+https://github.com/lampmantech/android-json-rpc
+
+==== Svg Parser ====
+
+Originally:
+https://code.google.com/archive/p/svg-android/
+https://github.com/pents90/svg-android
+
+Exported to github (Umaintained 4 yrs.):
+https://github.com/pents90/svg-android/tree/master/svgandroid
+
+Exported to github (Umaintained 3 yrs.):
+https://github.com/japgolly/svg-android
+
+See others:
+https://github.com/search?utf8=%E2%9C%93&q=svg-android
+
+==== achartengine ====
+
+Originally:
+http://code.google.com/p/achartengine/
+http://achartengine.org/content/news.html (last news May 15, 2013)
+
+Exported to github:
+https://github.com/ddanny/achartengine
+
+Cloned to:
+https://github.com/lampmantech/achartengine
