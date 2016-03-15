@@ -19,6 +19,14 @@ Exported to github at revision 65:
 Cloned by us to:
 * https://github.com/lampmantech/android-json-rpc
 
+
+This open source library aims to help the implementation of JSON-RPC
+clients in android applications. For those who ask, this is only an Android
+client, there is no server side in there. You can use any server side JSON
+RPC library or language. For any question about a JSON RPC server for Java
+you can look at this project: https://code.google.com/p/jsonrpc4j/
+
+
 ==== Svg Parser ====
 
 Originally:
@@ -34,6 +42,27 @@ Exported to github (Umaintained 3 yrs.):
 See others on github:
 * https://github.com/search?utf8=%E2%9C%93&q=svg-android
 
+It provides a mechanism to parse a limited version of SVG Basic 1.1 files
+in to android.graphics.Picture objects. This allows vector graphics files
+to be saved out of illustration software (such as Adobe Illustrator) as SVG
+Basic and then used directly in an Android app. The
+android.graphics.Picture is a very optimized and convenient vector graphics
+class. Performance is very good on a wide array of Android devices.
+
+Note that only SVG features that can be directly converted in to Android
+graphics calls are supported. The following SVG Basic 1.1 features are not
+supported and will be ignored by the parser:
+
+* All text and font features.
+* Styles.
+* Symbols, conditional processing.
+* Patterns.
+* Masks, filters and views.
+* Interactivity, linking, scripting and animation.
+
+Even with the above features missing, users will find that most Illustrator
+drawings will render perfectly well on Android with this library.
+
 ==== achartengine ====
 
 Originally:
@@ -45,3 +74,7 @@ Exported to github:
 
 Cloned by us to:
 * https://github.com/lampmantech/achartengine
+
+It is a charting software library for Android applications. Mobile phones,
+tablets and other gadgets running Android will probably benefit of this
+charting library.
