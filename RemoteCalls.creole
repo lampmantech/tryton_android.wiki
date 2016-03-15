@@ -1,0 +1,93 @@
+
+== Remote Calls ==
+
+Calls to the server are handled by data/TrytonCall.
+
+Each call is a JSONRPC call that contains the following structure
+{{{
+{
+  "id": auto-set,
+  "method": method name (for example model.res.user.get_preferences),
+  "params": [param1, param2, …, context]
+}
+}}}
+The context represented by a model/Preferences.
+
+=== Call Functions ===
+
+TrytonCall offers methods to make calls more easily.
+
+The end point is defined with the setup function which can be called
+once accross all the application (unless configuration changes). It
+automatically adds the default http protocol and the trailing slash if
+necessary.
+
+After that call functions are generaly structured as follow:
+{{{
+public static boolean function(String userId, String cookie, Preferences prefs, specific arguments, Handler responseListener)
+}}}
+
+The boolean return just allow to check that the call can be done (not
+that network is available or the server is up), i.e. that the client
+has been set up. The real response is given to the listener.
+
+The first three arguments are common to almost every calls. Then come
+arguments of the requested method and finaly the Handler that will
+receive the response after processing the remote call.
+
+The response is given as a Message to the Handler. A Message has mainly 2 properties: what (int) and obj (Object) and eventually arg1 and arg2 (int).
+
+The what is mapped to one of the static int values on top of TrytonCall. This identifies what is the message (basically success or failure).
+
+The obj contains the response. The type should be guessable from the
+what attribute (see function documentation or code). Generally in case
+of failure it's an Exception, in case of success it contains the
+requested models.
+
+=== Use of JSONRPC lib ===
+
+Each call is a JSONRPC call. The library handles all the boring
+stuffs. The JSONRPC client is defined on setup.  Send a call
+
+Then you can use {{{c.call(String method, args…)}}} which returns an Object
+that can be casted according to the response. Generally the response
+is a JSONObject or a JSONArray (or a String in case of server error)
+
+Beware that arguments are json arguments. You can use primitive types
+and String but not other object except JSONObject and JSONArray. Null
+is given by JSONObject.NULL.
+
+The models usually provides a JSONObject or JSONArray conversion
+method to pass them to the JSONRPC client.
+
+=== Get the Response ===
+
+You get the server answer from the return of {{{c.call}}}. Check it with
+instanceof (it generaly should be a JSONObject or JSONArray). If the
+type is the expected one you can create a model from the answer.
+
+When done you just set the message and send it back to the handler. This one is generally in an activity and triggers handleMessage(Message msg).
+
+Example:
+{{{
+// Init the message
+Message m = handler.obtainMessage();
+// Send the call
+Object response = c.call("the.requested.method", userId, cookie, prefs.json(), "arg", 2);
+if (response instanceof JSONObject) {
+    // Create the model from the received JSONObject
+    MyModel model = // build it
+    m.obj = model
+    // This is a success
+    m.what = MY_METHOD_OK; // defined in the static values on top of the file
+} else {
+    // This is a failure
+    m.what = MY_METHOD_NOK;
+}
+// Send back the message to the handler
+m.sendToTarget();
+}}}
+
+----
+From:
+https://projects.bioecoforests.com/projects/tryton-android/wiki/Remote_calls
