@@ -19,4 +19,7 @@ For the original wiki pages, see:
 ----
 
 * [[JavaLibraries]]
+* [[Compiling]]
+* [[ModelClass]]
+* [[RemoteCalls]]
 

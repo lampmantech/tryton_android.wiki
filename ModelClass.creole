@@ -1,0 +1,48 @@
+
+== The Model Class ==
+
+The class Model holds different kind of data. It is used as a generic
+holder for data from the server, either view definitions or record values.
+
+The model className (with getClassName) refers to its type. For example party.party.
+
+=== Model as View Components ==
+
+The views are defined with the couple of classes ModelView and
+ModelViewTypes. The later is just a container for multiple ModelView
+for the same entry (i.e. form and tree views for addresses). The
+ModelView relies upon Model for its content.
+
+The ModelView holds two lists of Model. One for fields definition
+(fields, accessible through getField) and one for widgets definition
+(builtFields, accessible through getStructure).
+
+The first one is given along the view from rpc and holds field name,
+type, label, constraints and so on.
+
+The second represents the actual widget definition. If the widget
+originates from a field tag in the XML it will contains the field
+model (from the first list) completed with the tag attributes. If it
+is not a field (for example a label), it will be a new model with a
+particular model class name.
+
+Check TrytonCall.getViews to see how ModelView are built and FormViewFactory for non-field widgets creation.
+
+=== Model as Records ===
+
+When not used inside a ModelView, a Model holds field values. It then
+holds the record id and a map of each value for each field. This kind
+of Model are stored in DataCache, the local database, whereas the view
+models are stored along the view objects (in ViewCache).
+
+When the field is a relational field (x2x type), it holds both id and
+relational Model separately. When using the generic get accessor the
+id(s) will be given, as it is stored on the server database or local
+cache.
+
+To get an other Model and its value use get2oneName (after
+set2one). For x2many fields check the local cache.
+
+----
+From:
+https://projects.bioecoforests.com/projects/tryton-android/wiki/The_Model_class

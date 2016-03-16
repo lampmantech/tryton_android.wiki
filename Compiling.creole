@@ -4,7 +4,7 @@ Before compiling you must set the path to your Android SDK. Copy
 local.properties.sample to local.properties and edit the file to set
 sdk.dir.
 
-Then use ant to compile the source code. The debug target will compile
+Then use {{{ant}}} to compile the source code. The debug target will compile
 and produce a usable binary with the lesser efforts.
 {{{
 ant -Dsdk.dir=/path/to/android-sdk-linux debug
